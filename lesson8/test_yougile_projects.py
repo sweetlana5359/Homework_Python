@@ -32,10 +32,12 @@ def test_update_project_positive(api):
     )
     project_id = response.json()['id']
     update_response = api.update_project(
-        project_id, {'title': 'Новый проект'}
+        project_id, {'title': 'Новейший проект'}
     )
     assert update_response.status_code == 200
     assert 'id' in update_response.json()
+    get_response = api.get_project(project_id)
+    assert get_response.json()['title'] == 'Новейший проект'
 
 
 def test_update_project_negative(api):
